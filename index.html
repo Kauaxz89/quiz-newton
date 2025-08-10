@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Quiz: Segunda Lei de Newton</title>
+    <style>
+        body,
+        html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Segoe UI', sans-serif;
+            color: #fff;
+            text-align: center;
+        }
+
+        #start-screen {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #ff0066, #6600ff);
+            animation: bgcolor 8s infinite alternate;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes bgcolor {
+            0% {
+                background: linear-gradient(45deg, #ff0066, #6600ff);
+            }
+
+            100% {
+                background: linear-gradient(45deg, #00ccff, #ffcc00);
+            }
+        }
+
+        .apple,
+        .box {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            opacity: 0.8;
+        }
+
+        .apple {
+            top: 10%;
+            left: 20%;
+            animation: fall 3s ease-in-out infinite alternate;
+        }
+
+        .box {
+            bottom: 15%;
+            right: 20%;
+            animation: push 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            100% {
+                transform: translateY(200px) rotate(360deg);
+            }
+        }
+
+        @keyframes push {
+            0% {
+                transform: translateX(0) scale(1);
+            }
+
+            100% {
+                transform: translateX(-150px) scale(1.2);
+            }
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+        }
+
+       #startBtn {
+  display: inline-block;
+  padding: 20px 50px;
+  font-size: 1.8em;
+  font-weight: bold;
+  color: #fff;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(45deg, #ff0066, #6600ff, #00ccff, #ffcc00);
+  background-size: 400% 400%;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  animation: gradientBG 6s ease infinite, pulse 2s ease-in-out infinite;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+#startBtn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 30px rgba(255, 255, 255, 0.9);
+}
+
+@keyframes gradientBG {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes pulse {
+  0%   { box-shadow: 0 0 15px rgba(255,255,255,0.4); }
+  50%  { box-shadow: 0 0 30px rgba(255,255,255,0.8); }
+  100% { box-shadow: 0 0 15px rgba(255,255,255,0.4); }
+}
+
+
+        #startBtn:hover {
+            transform: scale(1.1);
+        }
+
+        #quiz-container {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="start-screen">
+        <img src="img/apple.png" alt="Maçã caindo" class="apple">
+        <img src="img/push.png" alt="Caixa empurrada" class="box">
+        <h1>Quiz Maluco: 2ª Lei de Newton</h1>
+     <a href="quiz.html" id="startBtn">Começar</a>
+
+    </div>
+
+    <div id="quiz-container">
+        <!-- Aqui vai o código do quiz que criamos antes -->
+    </div>
+
+    <script>
+        document.getElementById('startBtn').onclick = () => {
+            document.getElementById('start-screen').style.display = 'none';
+            document.getElementById('quiz-container').style.display = 'block';
+        };
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Quiz: Segunda Lei de Newton</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      color: #fff;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 700px;
+      margin: 50px auto;
+      background-color: rgba(0, 0, 0, 0.6);
+      border-radius: 10px;
+      padding: 30px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .question {
+      font-size: 1.2em;
+      margin-bottom: 15px;
+    }
+    .options {
+      list-style: none;
+      padding: 0;
+    }
+    .options li {
+      background-color: #34495e;
+      margin: 10px 0;
+      padding: 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    .options li:hover {
+      background-color: #3c6382;
+    }
+    .options li.correct {
+      background-color: #27ae60;
+    }
+    .options li.incorrect {
+      background-color: #c0392b;
+    }
+    .feedback {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+    .next-btn {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background-color: #2980b9;
+      border: none;
+      border-radius: 5px;
+      color: #fff;
+      cursor: pointer;
+      font-size: 1em;
+    }
+    .next-btn:hover {
+      background-color: #3498db;
+    }
+    .result {
+      text-align: center;
+      font-size: 1.5em;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Quiz: Segunda Lei de Newton</h1>
+    <div id="quiz">
+      <div class="question" id="question"></div>
+      <ul class="options" id="options"></ul>
+      <div class="feedback" id="feedback"></div>
+      <button class="next-btn" id="nextBtn">Próxima</button>
+    </div>
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    const quizData = [
+      {
+        question: "Qual é a fórmula da Segunda Lei de Newton?",
+        options: ["F = m × a", "F = m ÷ a", "F = m + a", "F = m - a"],
+        answer: 0
+      },
+      {
+        question: "Se você aplicar mais força em um objeto, o que acontece com a aceleração?",
+        options: ["Diminui", "Permanece a mesma", "Aumenta", "Não muda"],
+        answer: 2
+      },
+      {
+        question: "O que acontece com a aceleração se a massa do objeto for dobrada e a força permanecer constante?",
+        options: ["Aceleração dobra", "Aceleração reduz pela metade", "Aceleração permanece a mesma", "Aceleração zera"],
+        answer: 1
+      },
+      {
+        question: "Se um objeto de 10 kg sofre uma força de 50 N, qual é sua aceleração?",
+        options: ["2 m/s²", "5 m/s²", "10 m/s²", "0,2 m/s²"],
+        answer: 1
+      },
+      {
+        question: "A Segunda Lei de Newton relaciona quais grandezas físicas?",
+        options: ["Força, massa e aceleração", "Velocidade, tempo e distância", "Energia, trabalho e potência", "Pressão, volume e temperatura"],
+        answer: 0
+      }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+
+    const questionEl = document.getElementById('question');
+    const optionsEl = document.getElementById('options');
+    const feedbackEl = document.getElementById('feedback');
+    const nextBtn = document.getElementById('nextBtn');
+    const resultEl = document.getElementById('result');
+
+    function loadQuestion() {
+      const currentQuiz = quizData[currentQuestion];
+      questionEl.textContent = currentQuiz.question;
+      optionsEl.innerHTML = '';
+      feedbackEl.textContent = '';
+      currentQuiz.options.forEach((option, index) => {
+        const li = document.createElement('li');
+        li.textContent = option;
+        li.addEventListener('click', () => selectOption(index, li));
+        optionsEl.appendChild(li);
+      });
+    }
+
+    function selectOption(selectedIndex, liElement) {
+      const currentQuiz = quizData[currentQuestion];
+      const optionsItems = optionsEl.querySelectorAll('li');
+      optionsItems.forEach(item => item.style.pointerEvents = 'none');
+      if (selectedIndex === currentQuiz.answer) {
+        liElement.classList.add('correct');
+        feedbackEl.textContent = 'Correto!';
+        score++;
+      } else {
+        liElement.classList.add('incorrect');
+        optionsItems[currentQuiz.answer].classList.add('correct');
+        feedbackEl.textContent = 'Incorreto!';
+      }
+    }
+
+    nextBtn.addEventListener('click', () => {
+      currentQuestion++;
+      if (currentQuestion < quizData.length) {
+        loadQuestion();
+      } else {
+        showResult();
+      }
+    });
+
+    function showResult() {
+      quiz.style.display = 'none';
+      resultEl.textContent = `Você acertou ${score} de ${quizData.length} perguntas!`;
+    }
+
+    loadQuestion();
+  </script>
+</body>
+</html>
